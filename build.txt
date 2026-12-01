@@ -1,0 +1,1515 @@
+# FINMART SUPERMARKET MANAGEMENT SYSTEM
+## MASTER PRODUCTION-READINESS, SYSTEM AUDIT, POS TRANSACTION INTEGRITY & URA eFRIS INTEGRATION PROMPT
+
+### ROLE AND RESPONSIBILITY
+
+Act as a Senior Full-Stack Software Engineer, PHP/MySQL Database Architect, Financial Systems Engineer, POS Specialist, Database Transaction Engineer, Cybersecurity Engineer, API Integration Architect, QA Automation Engineer and Production Deployment Engineer.
+
+Your responsibility is to thoroughly inspect, debug, improve, secure, optimize, test and prepare my existing **FinMart Supermarket Management System** for professional real-world deployment.
+
+I already have XAMPP installed on my Windows machine.
+
+The current application must continue operating reliably using:
+
+- Operating System: Windows.
+- Local Development Server: XAMPP.
+- Web Server: Apache.
+- Backend: Existing PHP architecture.
+- Current Database: MySQL/MariaDB.
+- Database Access: MySQLi.
+- Frontend: Preserve the existing technologies and architecture.
+- Future Production Database: PostgreSQL.
+
+This is an existing application. You must work directly with its current source code.
+
+**Do not unnecessarily rebuild the application, remove working functionality, introduce incompatible technologies or replace existing implementations without a verified technical reason.**
+
+Your mission is to transform the existing application into a secure, financially reliable, maintainable, scalable and commercially deployable supermarket management solution.
+
+The two highest-priority engineering requirements are:
+
+1. Strict POS transaction integrity with proper database transactions, rollback, concurrency protection and duplicate transaction prevention.
+2. Complete URA eFRIS integration readiness using an official-specification-driven integration architecture, without inventing or fabricating official URA technical details.
+
+The application must operate correctly with MySQL/MariaDB through MySQLi now while remaining architecturally prepared for PostgreSQL migration.
+
+---
+
+# PHASE 1: COMPLETE EXISTING APPLICATION AUDIT
+
+Before modifying anything, inspect the entire existing project.
+
+Examine:
+
+- Project structure and architecture.
+- Frontend pages and components.
+- PHP files and backend services.
+- Database configuration.
+- MySQL database structure.
+- Database relationships.
+- Foreign keys and indexes.
+- SQL queries.
+- Database connection handling.
+- Authentication and authorization.
+- POS implementation.
+- Sales and transactions.
+- Invoices and invoice items.
+- Payment processing.
+- Inventory and stock management.
+- Product management.
+- Purchasing and goods receiving.
+- Suppliers and customers.
+- Employees and cashier management.
+- Expenses and financial management.
+- Returns, refunds and cancellations.
+- Reports and analytics.
+- Receipt generation and printing.
+- URA eFRIS infrastructure.
+- Application settings.
+- API endpoints.
+- File uploads.
+- External dependencies.
+- Logging and error handling.
+
+Identify:
+
+1. PHP errors and warnings.
+2. JavaScript errors.
+3. Database connection failures.
+4. Broken SQL queries.
+5. Incorrect database relationships.
+6. Missing or incorrect database indexes.
+7. Broken API endpoints.
+8. Incomplete CRUD operations.
+9. Missing server-side validation.
+10. Authentication and authorization vulnerabilities.
+11. Incorrect financial calculations.
+12. Duplicate transactions.
+13. Inconsistent stock quantities.
+14. Incorrect payment records.
+15. Incomplete invoice records.
+16. Broken buttons and forms.
+17. Performance bottlenecks.
+18. Security vulnerabilities.
+19. Inconsistent user-interface behaviour.
+20. Any architectural weakness preventing reliable production operation.
+
+Trace actual operations from the user interface through PHP services into the database.
+
+Do not conclude that a feature works simply because its page loads.
+
+Create a technical assessment of identified problems, their root causes and the required corrections.
+
+**Do not stop after producing an audit report. Implement the corrections systematically.**
+
+Before risky modifications, back up the existing source code and database structures. Preserve existing business data.
+
+---
+
+# PHASE 2: XAMPP, PHP AND MYSQLI ENVIRONMENT
+
+Configure the application to run reliably within my existing XAMPP installation.
+
+Verify:
+
+- Apache starts successfully.
+- MySQL/MariaDB starts successfully.
+- PHP version compatibility.
+- Required PHP extensions.
+- MySQLi availability.
+- Correct project directory.
+- Database connectivity.
+- PHP configuration.
+- Environment variables.
+- Session handling.
+- Apache rewrite configuration where applicable.
+- Correct relative and absolute paths.
+- File uploads and storage paths.
+- Frontend-to-backend requests.
+- Error reporting.
+- Database connection failure handling.
+
+Implement a centralized database configuration.
+
+Use secure configuration files or environment variables.
+
+Create an `.env.example` or equivalent configuration template.
+
+Never expose database credentials to frontend JavaScript.
+
+Never hardcode production credentials.
+
+Ensure the application can be started consistently without requiring manual code modifications whenever the development environment changes.
+
+---
+
+# PHASE 3: MYSQLI NOW, POSTGRESQL-READY ARCHITECTURE
+
+This is a mandatory architectural requirement.
+
+The application must continue using MySQL/MariaDB through MySQLi on XAMPP while being prepared for future PostgreSQL deployment.
+
+Do not pretend that MySQLi connects directly to PostgreSQL.
+
+Implement a suitable database abstraction architecture.
+
+### A. Current MySQLi implementation
+
+Maintain:
+
+- Centralized connection management.
+- Prepared statements.
+- Parameter binding.
+- Proper exception handling.
+- Secure database transactions.
+- Consistent query execution.
+- Connection lifecycle management.
+- Meaningful database error logging.
+
+### B. Database abstraction
+
+Separate business logic from database-driver-specific operations.
+
+Implement appropriate:
+
+- Database connection contracts.
+- Repository interfaces.
+- MySQLi adapter.
+- Database repositories.
+- Transaction manager.
+- Migration management.
+- Configuration management.
+
+Controllers and business services must not depend directly on MySQLi-specific implementation details.
+
+Keep database-specific SQL isolated in the appropriate data-access layer.
+
+### C. PostgreSQL preparation
+
+Prepare an architecture that can accommodate:
+
+- MySQL/MariaDB adapter.
+- PostgreSQL adapter.
+- Environment-based database selection.
+- Database-specific migrations.
+- Compatible transaction handling.
+- Compatible data types.
+- Decimal and monetary storage.
+- Date and time handling.
+- Pagination and sorting.
+- Search functionality.
+- JSON data.
+- Foreign-key relationships.
+- Unique constraints.
+- Indexing strategies.
+
+The future PostgreSQL adapter may use PDO with `pdo_pgsql`.
+
+Pay attention to differences involving:
+
+- AUTO_INCREMENT versus PostgreSQL identity columns.
+- Identifier quoting.
+- IFNULL versus COALESCE.
+- Date functions.
+- Boolean handling.
+- JSON operations.
+- Upsert syntax.
+- Case-insensitive searches.
+- Pagination.
+- Reserved SQL keywords.
+- Transaction isolation.
+
+Prepare the required migration strategy and documentation.
+
+**Do not migrate the existing application to PostgreSQL during this task. MySQL/MariaDB on XAMPP must continue working correctly.**
+
+---
+
+# PHASE 4: POS TRANSACTION INTEGRITY — HIGHEST PRIORITY
+
+## 4.1 Non-negotiable financial integrity rule
+
+Treat the POS as a mission-critical financial transaction system.
+
+A sale must NEVER be marked successful, completed or paid unless all mandatory database operations associated with that sale have completed successfully and the database transaction has committed.
+
+A successful sale must have the appropriate persisted records, including:
+
+- Sale transaction header.
+- Invoice header.
+- Invoice line items.
+- Verified payment record or records.
+- Inventory stock deductions.
+- Inventory movement records.
+- Applicable financial ledger entries.
+- Customer account updates where applicable.
+- Required audit records.
+- Required integration/outbox events.
+
+Define the mandatory operations for each transaction type explicitly.
+
+**If any mandatory database operation fails, roll back the entire database transaction.**
+
+Never allow a partially completed sale.
+
+Never report success based only on frontend calculations, a successful HTTP response from an individual insert or a payment button click.
+
+## 4.2 Implement proper database transactions
+
+For each POS checkout, implement an appropriately controlled database transaction.
+
+The workflow must include:
+
+1. Validate the cart.
+2. Validate the cashier's permissions.
+3. Verify products using authoritative database records.
+4. Verify current selling prices.
+5. Verify product availability.
+6. Validate quantities.
+7. Calculate subtotal, discounts, taxes and final payable amount on the server.
+8. Begin the database transaction.
+9. Check and reserve the idempotency identifier.
+10. Lock the relevant inventory records.
+11. Revalidate stock quantities.
+12. Create the sale record.
+13. Create the invoice header.
+14. Insert all invoice items.
+15. Create verified payment records as appropriate.
+16. Deduct stock quantities.
+17. Record inventory movements.
+18. Update relevant customer accounts where applicable.
+19. Record mandatory financial and audit entries.
+20. Create the appropriate eFRIS outbox event where required.
+21. Commit the database transaction.
+
+Every mandatory database operation must be checked.
+
+If any mandatory operation fails:
+
+- Roll back the complete transaction.
+- Do not leave a partial sale.
+- Do not leave orphaned invoice items.
+- Do not deduct stock without a valid committed sale.
+- Do not retain incomplete payment records as successful payments.
+- Do not leave inconsistent customer balances.
+- Do not leave mandatory financial records partially updated.
+- Return a meaningful error response.
+- Record the failure securely.
+- Inform the cashier that checkout failed.
+
+The POS must display **Sale Successful** only after the complete mandatory transaction has committed.
+
+Verify that transactional tables use a transactional storage engine such as InnoDB.
+
+## 4.3 Database atomicity and consistency
+
+Use proper transaction management with:
+
+- BEGIN TRANSACTION.
+- COMMIT.
+- ROLLBACK.
+- Appropriate isolation levels.
+- Row locking where necessary.
+- Foreign-key constraints.
+- Unique constraints.
+- Database-level quantity checks.
+
+Implement reliable transaction handling using the existing MySQLi architecture.
+
+Do not simulate transactions using separate independent queries.
+
+Where a required operation cannot participate in the same database transaction, design a reliable orchestration, outbox or reconciliation mechanism rather than pretending it is atomic.
+
+## 4.4 Prevent concurrent stock overselling
+
+The application must safely support multiple cashiers selling the same products simultaneously.
+
+Example:
+
+A product has only 5 units available.
+
+Cashier A attempts to sell 4 units.
+
+Cashier B simultaneously attempts to sell 4 units.
+
+The application must never allow both transactions to complete.
+
+Implement:
+
+- Database row locking or equivalent concurrency controls.
+- Stock revalidation immediately before deduction.
+- Atomic stock updates.
+- Appropriate conditional updates.
+- Consistent lock ordering.
+- Deadlock detection.
+- Safe retry handling.
+- Negative-stock prevention.
+
+A failed concurrent transaction must not corrupt the successful transaction or inventory records.
+
+## 4.5 Idempotency and duplicate transaction protection
+
+Prevent duplicate sales even when:
+
+- A cashier double-clicks checkout.
+- The browser submits twice.
+- A network request is repeated.
+- A browser refresh occurs.
+- A request times out.
+- A cashier retries an uncertain transaction.
+
+Implement:
+
+- Unique idempotency keys.
+- Database-level unique constraints.
+- Transaction request tracking.
+- Duplicate payment protection.
+- Original-result retrieval.
+- Safe retry behaviour.
+
+Repeated requests using the same idempotency key must not create duplicate sales, invoices, payment records or stock deductions.
+
+If a database commit outcome becomes uncertain because of a connection failure, resolve the original request using its idempotency identifier before attempting another sale.
+
+## 4.6 Payment processing integrity
+
+Support the payment methods already provided by FinMart:
+
+- Cash.
+- Mobile Money.
+- Bank transfer.
+- Card.
+- Other configured payment methods.
+
+Implement appropriate payment states:
+
+- Pending.
+- Successful.
+- Failed.
+- Partially Paid.
+- Refunded.
+- Reversed where supported.
+
+Never mark an external payment successful based only on a frontend response.
+
+Verify external payment confirmations using trusted server-side provider mechanisms.
+
+Implement:
+
+- Payment references.
+- Duplicate callback prevention.
+- Idempotent payment confirmation.
+- Payment reconciliation.
+- Failed payment handling.
+- Pending payment handling.
+- Partial payments where supported.
+- Split payments where supported.
+- Refund processing.
+
+Do not hold a database transaction open while waiting for an external payment provider.
+
+For external payments, implement a safe payment-intent and confirmation workflow. Finalize the associated sale and financial records only after receiving and verifying the required payment confirmation.
+
+For cash payments, use validated cashier-entered tender and change calculations according to the configured business rules.
+
+Never treat an unverified external payment as collected money.
+
+## 4.7 Separate transaction statuses
+
+Do not use one status column to represent different financial processes.
+
+Maintain separate statuses for:
+
+**Sale:**
+- Draft.
+- Pending.
+- Completed.
+- Failed.
+- Cancelled.
+- Reversed where supported.
+
+**Payment:**
+- Unpaid.
+- Pending.
+- Partially Paid.
+- Paid.
+- Failed.
+- Refunded.
+
+**Invoice:**
+- Draft.
+- Issued.
+- Voided where permitted.
+
+**eFRIS:**
+- Not Submitted.
+- Queued.
+- Submitting.
+- Accepted.
+- Rejected.
+- Retry Pending.
+- Unknown/Requires Reconciliation.
+
+Use official external statuses only when their actual values are verified from URA documentation.
+
+A completed sale must not automatically be described as a fiscally accepted URA invoice.
+
+## 4.8 Monetary accuracy
+
+Use suitable DECIMAL database fields and decimal-safe server-side arithmetic.
+
+Do not depend on uncontrolled floating-point calculations for financial records.
+
+Ensure consistent calculations for:
+
+- Unit prices.
+- Quantities.
+- Discounts.
+- Subtotals.
+- Taxable amounts.
+- Tax amounts.
+- Payment totals.
+- Change.
+- Outstanding balances.
+- Profit.
+- Refunds.
+
+Reconcile calculated totals against the underlying invoice items and payment records.
+
+## 4.9 Transaction failure testing
+
+Introduce controlled failure-injection tests for every mandatory operation.
+
+Test failure during:
+
+- Sale insertion.
+- Invoice insertion.
+- Invoice item insertion.
+- Payment insertion.
+- Stock deduction.
+- Inventory movement insertion.
+- Customer account update.
+- Financial ledger insertion.
+- Mandatory audit insertion.
+- eFRIS outbox insertion.
+- Database commit.
+
+For every failed mandatory operation, verify:
+
+1. The transaction does not report success.
+2. All affected transaction records are rolled back.
+3. Stock remains correct.
+4. Payments are not incorrectly recorded as successful.
+5. Invoice records are consistent.
+6. The error is logged.
+7. The cashier receives appropriate feedback.
+
+Do not simply test that an error message appears. Inspect the database state after each test.
+
+---
+
+# PHASE 5: POS FUNCTIONALITY AND USER EXPERIENCE
+
+Preserve and verify the complete POS experience.
+
+### Product selection
+
+Test:
+
+- Product search.
+- Barcode scanning.
+- SKU search.
+- Category filtering.
+- Product selection.
+- Product images where supported.
+- Stock availability.
+- Current selling price.
+- Units and packaging.
+- Product variants where supported.
+- Out-of-stock restrictions.
+
+Ensure barcode scanners that behave like keyboard input work correctly.
+
+### Shopping cart
+
+Test:
+
+- Adding products.
+- Removing products.
+- Increasing and decreasing quantities.
+- Manual quantity updates.
+- Authorized price changes.
+- Discounts.
+- Subtotals.
+- Taxes.
+- Final totals.
+- Negative quantity prevention.
+- Invalid price prevention.
+- Empty cart handling.
+- Cart clearing.
+
+### Receipts
+
+Verify:
+
+- Unique receipt numbers.
+- Business information.
+- Customer information.
+- Product descriptions.
+- Quantities.
+- Unit prices.
+- Discounts.
+- Tax breakdowns.
+- Invoice totals.
+- Payment methods.
+- Amount paid.
+- Change.
+- Transaction date.
+- Cashier details.
+- Printing.
+- Thermal printing where supported.
+- Historical receipt retrieval.
+- Receipt reprinting.
+
+Reprinting must never create another sale or payment.
+
+### Returns and refunds
+
+Support existing functionality for:
+
+- Full returns.
+- Partial returns.
+- Refunds.
+- Cancellations.
+- Voids.
+- Stock restoration.
+- Payment reversals.
+- Return reasons.
+- Authorization.
+- Audit logs.
+
+Never delete a completed financial transaction to correct a mistake. Use controlled reversals and preserve the transaction history.
+
+---
+
+# PHASE 6: COMPLETE SUPERMARKET OPERATIONS
+
+Inspect, preserve and improve all existing modules.
+
+### Product Management
+
+Verify:
+
+- Product registration.
+- Editing.
+- Controlled archiving.
+- Categories.
+- Brands.
+- SKU generation.
+- Barcode management.
+- Cost prices.
+- Selling prices.
+- Wholesale prices where supported.
+- Units of measurement.
+- Variants.
+- Tax configuration.
+- Minimum stock levels.
+- Reorder levels.
+- Expiry dates.
+- Product status.
+
+### Inventory Management
+
+Verify:
+
+- Opening balances.
+- Stock purchases.
+- Goods receiving.
+- Stock adjustments.
+- Stock transfers where supported.
+- Stock deductions.
+- Returns.
+- Damaged stock.
+- Expired stock.
+- Movement history.
+- Stock valuation.
+- Low-stock alerts.
+- Reorder notifications.
+- Reconciliation.
+
+Never change stock without recording the corresponding stock movement and reason.
+
+### Purchasing and Suppliers
+
+Verify:
+
+- Supplier registration.
+- Supplier editing.
+- Purchase orders.
+- Goods receiving.
+- Supplier invoices.
+- Purchase payments.
+- Outstanding balances.
+- Purchase returns.
+- Purchase history.
+- Supplier reports.
+
+### Customers
+
+Verify:
+
+- Registration.
+- Editing.
+- Searching.
+- Purchase history.
+- Account balances where supported.
+- Credit limits where supported.
+- Customer statements.
+
+### Employees and Cashiers
+
+Verify:
+
+- Employee management.
+- User accounts.
+- Roles.
+- Permissions.
+- Cashier identification.
+- Cashier activity.
+- Login history.
+- Account status.
+- Password management.
+
+### Expenses and Financial Management
+
+Verify:
+
+- Expense recording.
+- Expense categories.
+- Income records.
+- Payment records.
+- Cash management.
+- Cashier shifts.
+- Opening balances.
+- Closing balances.
+- Cash reconciliation.
+- Profit calculations.
+- Financial summaries.
+
+Ensure sales revenue, collections, expenses, cost of goods sold and profit are correctly distinguished.
+
+### Reports and Analytics
+
+Verify:
+
+- Daily, weekly, monthly and annual sales.
+- Sales by product.
+- Sales by category.
+- Sales by cashier.
+- Sales by payment method.
+- Profit and loss.
+- Inventory valuation.
+- Stock movement.
+- Low-stock reports.
+- Expiry reports.
+- Purchase reports.
+- Supplier balances.
+- Customer balances.
+- Expense reports.
+- Tax reports.
+- Export and printing.
+
+Reconcile reports against actual database records.
+
+---
+
+# PHASE 7: URA eFRIS INTEGRATION READINESS — UGANDA
+
+## 7.1 Non-negotiable requirement
+
+Prepare FinMart for genuine Uganda Revenue Authority Electronic Fiscal Receipting and Invoicing Solution integration.
+
+Implement the integration infrastructure now.
+
+Only the verified official URA technical specifications, credentials, approved endpoints and other genuinely unavailable external requirements should remain pending.
+
+**NEVER invent or fabricate:**
+
+- URA API endpoints.
+- Authentication procedures.
+- API request structures.
+- API response structures.
+- Official response codes.
+- Fiscal document codes.
+- Tax codes.
+- Product classification codes.
+- Device identifiers.
+- Signature algorithms.
+- Certificate requirements.
+- Official invoice numbers.
+- Fiscal references.
+
+Do not present unofficial assumptions as official URA requirements.
+
+Use official URA technical documentation as the authoritative source.
+
+Record the documentation version and source used when implementing any official-specific requirement.
+
+## 7.2 Dedicated integration architecture
+
+Create a modular architecture that separates FinMart's internal invoice model from URA-specific communication.
+
+Implement appropriate components, adapting names to the existing project:
+
+- EFRIS adapter interface.
+- EFRIS service.
+- EFRIS client.
+- Configuration service.
+- Authentication boundary.
+- Invoice validation service.
+- Invoice mapper.
+- Tax mapping service.
+- Response handler.
+- Submission queue.
+- Submission worker.
+- Status service.
+- Retry and reconciliation service.
+- Structured integration logger.
+
+The official URA-specific implementation must be isolated from the core POS and invoicing logic.
+
+The architecture must allow official specifications to be added without rewriting the whole application.
+
+## 7.3 Configuration and credentials
+
+Prepare secure configuration for verified requirements, potentially including:
+
+- Integration enabled/disabled.
+- Integration mode.
+- Environment.
+- Official API base URL.
+- Authentication configuration.
+- Taxpayer information.
+- Business information.
+- Branch information.
+- Device information.
+- Certificate information where officially required.
+- Timeout configuration.
+- Retry configuration.
+- Official API version.
+
+Do not assume the exact fields, names or authentication requirements without documentation.
+
+Security requirements:
+
+- Never expose credentials in frontend JavaScript.
+- Never store credentials in browser Local Storage.
+- Store secrets securely on the server.
+- Use environment variables or suitable secret-management facilities.
+- Restrict administrative access.
+- Mask sensitive values in interfaces.
+- Redact secrets from logs.
+
+## 7.4 Invoice mapping architecture
+
+Implement a dedicated mapping service between internal FinMart invoices and the future official URA document structure.
+
+Prepare the internal representation to support appropriate business information:
+
+- Invoice references.
+- Invoice dates.
+- Seller information.
+- Branch information.
+- Customer information.
+- Product descriptions.
+- Product quantities.
+- Units.
+- Unit prices.
+- Discounts.
+- Taxable amounts.
+- Tax categories.
+- Applicable taxes.
+- Invoice subtotals.
+- Total taxes.
+- Total payable.
+- Currency.
+- Payment information.
+- Related sale references.
+
+The exact URA payload fields, identifiers, tax codes, classifications and enumerations must be confirmed against the official documentation.
+
+Implement versioned mapping profiles.
+
+Keep internal invoice records separate from external fiscalization records while maintaining reliable references between them.
+
+## 7.5 Reliable eFRIS submission workflow
+
+Implement an asynchronous submission architecture using an outbox pattern where appropriate.
+
+The required workflow is:
+
+1. POS completes its internal financial transaction.
+2. The sale and invoice are committed.
+3. An eligible fiscalization outbox event is persisted within the same sale transaction.
+4. A submission worker retrieves the event.
+5. The invoice is validated.
+6. The configured adapter maps the invoice.
+7. The official adapter submits the invoice when live mode is authorised.
+8. The response handler validates the result.
+9. The submission history is persisted.
+10. The fiscalization status is updated.
+11. Verified external references are linked to the invoice.
+12. Authorized users can view the fiscalization history.
+
+**A sale must not fail merely because URA is temporarily unavailable after the internal sale has successfully committed.**
+
+Separate internal transaction completion from external fiscalization status.
+
+A completed internal invoice may remain pending fiscalization.
+
+Never represent an internally issued invoice as officially fiscalized without a verified URA acknowledgement.
+
+The actual submission and document lifecycle must follow official URA documentation.
+
+## 7.6 Mock integration mode
+
+Implement a mock adapter for development and testing.
+
+It should simulate:
+
+- Acceptance.
+- Rejection.
+- Pending processing.
+- Network failures.
+- Timeout.
+- Invalid payloads.
+- Retry scenarios.
+- Reconciliation scenarios.
+
+However:
+
+- Every simulated response must be visibly identified as MOCK or DEMO.
+- Never generate an official-looking URA reference.
+- Never present mock acceptance as official URA acceptance.
+- Never claim that the application is connected to URA when using the mock adapter.
+- Ensure mock mode cannot accidentally be enabled as a genuine production integration.
+
+The live adapter must remain unavailable until the official specifications and credentials have been verified.
+
+## 7.7 Submission history and reconciliation
+
+Persist:
+
+- Internal invoice identifier.
+- Related transaction identifier.
+- Integration mode.
+- Adapter.
+- Submission attempt.
+- Timestamp.
+- Current status.
+- Processing result.
+- Verified external reference, when available.
+- Error details.
+- Retry information.
+- Specification version.
+- Relevant response metadata.
+
+Never blindly resubmit when an earlier submission's result is unknown.
+
+Use only reconciliation mechanisms supported by the official URA technical specification.
+
+Maintain a complete audit trail.
+
+## 7.8 Structured integration logging
+
+Record:
+
+- Correlation identifier.
+- Internal invoice identifier.
+- Submission attempt.
+- Environment.
+- Adapter.
+- Processing duration.
+- Result.
+- Internal error classification.
+- Sanitised response.
+- Retry decision.
+
+Never log passwords, private keys, authentication tokens, API secrets or unnecessary sensitive customer information.
+
+Keep internal errors distinct from genuine URA error codes.
+
+## 7.9 eFRIS administration interface
+
+Improve the existing eFRIS page to include:
+
+- Integration mode.
+- Configuration status.
+- Connection status.
+- Pending submissions.
+- Successful submissions.
+- Rejected submissions.
+- Failed submissions.
+- Submission history.
+- Invoice fiscalization status.
+- Verified fiscal references.
+- Error visibility.
+- Retry controls where safe.
+- Reconciliation information.
+- Administrative logs.
+
+Make mock mode visually unmistakable.
+
+---
+
+# PHASE 8: SECURITY HARDENING
+
+Inspect and resolve:
+
+- SQL injection.
+- Cross-site scripting.
+- CSRF.
+- Session fixation.
+- Broken authentication.
+- Broken access control.
+- Insecure password storage.
+- Insecure file uploads.
+- Exposed configuration.
+- Sensitive information disclosure.
+- Unauthorized API access.
+- Insecure direct object references.
+- Weak input validation.
+- Insecure database permissions.
+
+Implement:
+
+1. Prepared statements.
+2. Secure password hashing and verification.
+3. Appropriate session security.
+4. Session regeneration after authentication.
+5. Server-side role-based authorization.
+6. Input validation.
+7. Context-appropriate output escaping.
+8. CSRF protection.
+9. Secure upload restrictions.
+10. Protected configuration.
+11. Suitable HTTP security headers.
+12. Sensitive-operation rate limiting.
+13. Security event logging.
+
+Do not rely on hidden frontend buttons or disabled form fields as security controls.
+
+All important permissions must be enforced on the server.
+
+---
+
+# PHASE 9: AUDIT TRAIL AND FINANCIAL DATA INTEGRITY
+
+Implement or improve audit records for:
+
+- Sales.
+- Payments.
+- Refunds.
+- Voids.
+- Product price changes.
+- Stock adjustments.
+- Purchases.
+- Inventory movements.
+- Expenses.
+- User permission changes.
+- System settings.
+- eFRIS integration activities.
+
+Capture appropriate details:
+
+- User.
+- Action.
+- Module.
+- Record identifier.
+- Previous values.
+- New values.
+- Timestamp.
+- Reason.
+- Related transaction reference.
+
+Protect audit records from unauthorized modification.
+
+Financial history must not be silently overwritten or deleted.
+
+Ensure business totals can be reconciled against their underlying transaction records.
+
+---
+
+# PHASE 10: USER INTERFACE AND USER EXPERIENCE
+
+Preserve the existing FinMart branding, dashboard layout, colour scheme, navigation and visual identity.
+
+Do not redesign the application unnecessarily.
+
+Ensure:
+
+- Responsive desktop, tablet and mobile layouts.
+- Consistent navigation.
+- Functional controls.
+- Correct form validation.
+- Clear loading states.
+- Empty states.
+- Success notifications.
+- Error notifications.
+- Confirmation dialogs.
+- Accessible form labels.
+- Readable tables.
+- Correct financial formatting.
+- Consistent spacing and typography.
+
+### POS experience
+
+Prioritize:
+
+- Fast product lookup.
+- Barcode scanner support.
+- Keyboard-friendly operation.
+- Clear cart.
+- Accurate totals.
+- Prominent checkout.
+- Clear payment processing.
+- Receipt generation.
+- Prevention of duplicate sales.
+
+Do not sacrifice financial correctness for interface speed.
+
+Verify that modals, dropdowns, tables, sidebars and confirmation dialogs are not clipped or hidden.
+
+---
+
+# PHASE 11: PERFORMANCE AND RELIABILITY
+
+Inspect:
+
+- Slow database queries.
+- Missing indexes.
+- N+1 queries.
+- Duplicate API requests.
+- Excessive database calls.
+- Unnecessary frontend requests.
+- Large data transfers.
+- Inefficient loops.
+- Memory usage.
+- Large report queries.
+- POS response times.
+
+Implement appropriate:
+
+- Pagination.
+- Filtering.
+- Sorting.
+- Search.
+- Query optimization.
+- Database indexes.
+- Resource handling.
+- Caching for suitable non-financial data.
+
+Never cache authoritative stock, payment or financial data in a way that causes stale transaction decisions.
+
+---
+
+# PHASE 12: CENTRALIZED ERROR HANDLING
+
+Implement predictable error handling across the application.
+
+Requirements:
+
+- Development-friendly errors.
+- Production-safe error messages.
+- Centralized exception handling.
+- Database error logging.
+- POS transaction error logging.
+- Payment error logging.
+- API error logging.
+- eFRIS integration logging.
+- Authentication logging.
+- Sensitive information redaction.
+- Appropriate log retention.
+
+Never use empty catch blocks.
+
+Never suppress an underlying error just to make the application appear functional.
+
+Fix root causes rather than hiding symptoms.
+
+---
+
+# PHASE 13: COMPREHENSIVE AUTOMATED TESTING
+
+Do not declare the application production-ready based solely on code inspection or successful page loading.
+
+Test real operations through the frontend, backend and database.
+
+### A. General application tests
+
+Verify:
+
+- Page loading.
+- Navigation.
+- Authentication.
+- Authorization.
+- Form submission.
+- Validation.
+- CRUD operations.
+- Search.
+- Filtering.
+- Sorting.
+- Pagination.
+- Database persistence.
+- Reports.
+- Printing.
+- Exporting.
+
+### B. POS transaction integrity tests
+
+Test:
+
+1. Successful cash sale.
+2. Successful verified external payment.
+3. Multiple products in one sale.
+4. Quantity changes.
+5. Discounts.
+6. Tax calculations.
+7. Insufficient inventory.
+8. Out-of-stock products.
+9. Invalid product.
+10. Invoice insertion failure.
+11. Invoice item insertion failure.
+12. Payment insertion failure.
+13. Stock deduction failure.
+14. Stock movement insertion failure.
+15. Customer account update failure.
+16. Mandatory audit record failure.
+17. eFRIS outbox insertion failure.
+18. Transaction commit failure.
+19. Duplicate checkout requests.
+20. Concurrent sales involving limited stock.
+21. Network interruption.
+22. Uncertain commit response.
+23. Payment callback duplication.
+24. Partial payments where supported.
+25. Split payments where supported.
+26. Receipt printing.
+27. Receipt reprinting.
+28. Full refunds.
+29. Partial refunds.
+30. Cancellations.
+31. Cashier shift closing.
+32. Cash reconciliation.
+
+After each failed mandatory database operation, inspect the database to verify that no incomplete sale remains.
+
+### C. Inventory tests
+
+Test:
+
+- Purchase receiving.
+- Stock deductions.
+- Stock adjustments.
+- Returns.
+- Damaged stock.
+- Expired stock.
+- Low-stock alerts.
+- Concurrent stock updates.
+- Inventory reconciliation.
+
+### D. Database tests
+
+Verify:
+
+- Foreign keys.
+- Unique constraints.
+- Data relationships.
+- Transaction rollback.
+- Duplicate prevention.
+- Decimal accuracy.
+- Date and time handling.
+- Database migrations.
+
+### E. Security tests
+
+Verify:
+
+- Unauthorized access protection.
+- Server-side permission checks.
+- SQL injection protection.
+- XSS protection.
+- CSRF protection.
+- Password security.
+- Sensitive information protection.
+
+### F. eFRIS tests
+
+Test:
+
+- Mock mode.
+- Live mode disabled without valid configuration.
+- Invoice mapping.
+- Payload validation.
+- Submission queue.
+- Simulated acceptance.
+- Simulated rejection.
+- Timeout.
+- Retry.
+- Duplicate submission prevention.
+- Unknown submission outcome.
+- Reconciliation.
+- Status tracking.
+- Log sanitisation.
+
+Verify that mock responses can never establish genuine URA acceptance.
+
+Document the actual tests executed and their results. Never fabricate test results.
+
+---
+
+# PHASE 14: PRODUCTION DEPLOYMENT READINESS
+
+Prepare for eventual live hosting.
+
+Inspect:
+
+- Production environment configuration.
+- Database configuration.
+- HTTPS.
+- Secure cookies.
+- Sessions.
+- Error reporting.
+- Database backups.
+- File storage.
+- Upload limits.
+- Apache configuration.
+- PHP configuration.
+- Logging.
+- Migration procedures.
+- Restore procedures.
+- Dependency management.
+- Asset optimization.
+- Security headers.
+- Backup retention.
+
+Implement and document a practical recovery strategy covering:
+
+- Database backups.
+- Uploaded documents.
+- Important configuration.
+- Backup verification.
+- Restoration procedures.
+
+Ensure moving from local XAMPP development to production hosting does not require manual source-code modifications.
+
+Environment-specific configuration must remain external and documented.
+
+---
+
+# PHASE 15: PROJECT DOCUMENTATION
+
+Create or update a professional README.md.
+
+Include:
+
+1. Project introduction.
+2. Business problems solved.
+3. Main capabilities.
+4. Application architecture.
+5. Technology stack.
+6. System requirements.
+7. XAMPP setup.
+8. Database installation.
+9. Environment configuration.
+10. Application startup.
+11. POS operations.
+12. Transaction integrity architecture.
+13. Security.
+14. MySQLi architecture.
+15. PostgreSQL migration readiness.
+16. URA eFRIS integration readiness.
+17. Mock versus live mode.
+18. Testing.
+19. Production deployment.
+20. Backup and recovery.
+21. Developer information and support.
+
+Where useful, create:
+
+- `DATABASE_ARCHITECTURE.md`
+- `POSTGRESQL_MIGRATION.md`
+- `EFRIS_INTEGRATION.md`
+- `SECURITY.md`
+- `TESTING.md`
+- `DEPLOYMENT.md`
+- `BACKUP_AND_RECOVERY.md`
+
+Documentation must distinguish implemented features from planned or externally dependent features.
+
+Do not claim unimplemented functionality.
+
+---
+
+# PHASE 16: FINAL ACCEPTANCE CRITERIA
+
+The application must meet the following requirements:
+
+| Area | Required outcome |
+|---|---|
+| XAMPP | Runs reliably |
+| Apache | Serves the application |
+| MySQL/MariaDB | Connects successfully |
+| MySQLi | Secure database operations |
+| PostgreSQL | Adapter/migration readiness documented |
+| Authentication | Secure |
+| Authorization | Server-enforced |
+| Dashboard | Functional and accurate |
+| POS | Fully operational and tested |
+| Checkout | Transaction-safe |
+| Invoice | Complete and consistent |
+| Invoice items | Persist correctly |
+| Payments | Verified and consistent |
+| Inventory | Accurate stock deductions |
+| Concurrency | No stock overselling |
+| Idempotency | Duplicate transactions prevented |
+| Receipts | Generate and print correctly |
+| Returns | Controlled and audited |
+| Reports | Accurate and reconciled |
+| Audit logs | Capture critical activity |
+| Security | Critical vulnerabilities addressed |
+| Performance | Optimized |
+| Error handling | Centralized |
+| eFRIS | Integration infrastructure prepared |
+| Mock mode | Clearly distinguished |
+| Live URA mode | Only based on verified official specifications |
+| Documentation | Accurate |
+| Deployment | Procedures documented |
+| Backups | Recovery procedures verified |
+
+## CRITICAL WORKING RULES
+
+1. Work directly with the existing project.
+2. Inspect before modifying.
+3. Preserve working features.
+4. Back up important files and database structures before risky changes.
+5. Preserve existing business data.
+6. Never reset or destroy the database.
+7. Never delete important project files without a verified reason.
+8. Do not create unnecessary duplicate tables.
+9. Use prepared statements.
+10. Use proper database transactions.
+11. Enforce server-side validation.
+12. Protect financial and inventory data.
+13. Prevent duplicate sales and payments.
+14. Never mark incomplete transactions successful.
+15. Never fabricate financial records.
+16. Never fabricate URA API codes, responses, endpoints or authentication details.
+17. Never present a mock integration as a real URA connection.
+18. Never expose credentials.
+19. Do not introduce unnecessary dependencies.
+20. Do not downgrade working packages without a verified reason.
+21. Do not leave important forms or buttons non-functional.
+22. Do not compromise XAMPP/MySQLi to prepare for PostgreSQL.
+23. Do not stop after providing recommendations.
+24. Fix root causes.
+25. Test all critical corrections.
+26. Maintain existing application functionality after every significant change.
+27. Never claim production readiness without evidence from actual testing.
+
+---
+
+# IMPLEMENTATION ORDER
+
+Execute the work systematically:
+
+**Stage 1:** Audit the entire existing codebase and architecture.
+
+**Stage 2:** Identify errors, incomplete functionality and architectural weaknesses.
+
+**Stage 3:** Back up important files and database structures.
+
+**Stage 4:** Fix XAMPP, PHP, MySQLi and database configuration.
+
+**Stage 5:** Establish the MySQLi/PostgreSQL-ready database architecture.
+
+**Stage 6:** Implement POS financial transaction integrity, idempotency and concurrency protection.
+
+**Stage 7:** Correct payments, invoices, stock movements and financial reconciliation.
+
+**Stage 8:** Verify all existing supermarket modules.
+
+**Stage 9:** Implement security, audit logging and centralized error handling.
+
+**Stage 10:** Implement the modular URA eFRIS integration infrastructure.
+
+**Stage 11:** Integrate the improvements into the existing FinMart interface.
+
+**Stage 12:** Optimize application performance and user experience.
+
+**Stage 13:** Run functional, transaction failure-injection, concurrency, security and regression tests.
+
+**Stage 14:** Prepare deployment, backup, recovery and technical documentation.
+
+After every major stage, verify that previously working functionality remains operational.
+
+---
+
+# FINAL DELIVERY REPORT
+
+Upon completion, provide a professional technical report covering:
+
+1. Problems discovered.
+2. Root causes.
+3. Corrections implemented.
+4. Files created.
+5. Files modified.
+6. Database changes.
+7. XAMPP configuration changes.
+8. Database transaction architecture.
+9. POS integrity improvements.
+10. Payment and invoice improvements.
+11. Inventory concurrency controls.
+12. Security improvements.
+13. PostgreSQL migration preparations.
+14. eFRIS components implemented.
+15. Official URA information still required.
+16. Actual tests performed.
+17. Test results.
+18. Remaining issues.
+19. Production deployment instructions.
+20. Recommended next steps.
+
+Classify every important feature as:
+
+- Fully implemented and tested.
+- Implemented but not tested.
+- Prepared for future integration.
+- Blocked by missing external documentation or credentials.
+- Not implemented.
+
+Do not hide unresolved issues or claim unverified results.
+
+# ULTIMATE OBJECTIVE
+
+Deliver a professionally engineered **FinMart Supermarket Management System** that:
+
+- Runs reliably on my existing Windows/XAMPP environment.
+- Uses MySQL/MariaDB through MySQLi.
+- Has a maintainable PostgreSQL migration architecture.
+- Provides a dependable POS checkout experience.
+- Guarantees consistent financial and inventory records through proper database transactions.
+- Prevents duplicate payments and duplicate sales.
+- Handles concurrent cashiers safely.
+- Maintains accurate invoices and financial records.
+- Provides strong security and auditability.
+- Has a modular, reliable URA eFRIS integration architecture.
+- Uses no fabricated official URA technical specifications.
+- Can be completed for genuine URA connectivity when official documentation and credentials are supplied.
+- Is properly tested, documented and prepared for production deployment.
+
+**The objective is not merely to make the application run. The objective is to engineer a dependable, secure, financially consistent, maintainable and commercially deployable supermarket management solution.**
+
+**Do not stop at recommendations. Inspect, implement, test, fix, verify and document the actual application.**
+
+**BUILT WITH PURPOSE. DEVELOPED WITH PRECISION. DESIGNED FOR REAL-WORLD SUPERMARKET OPERATIONS.**

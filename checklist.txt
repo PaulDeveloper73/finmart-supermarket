@@ -1,0 +1,1210 @@
+# FINMART SUPERMARKET MANAGEMENT SYSTEM
+## FINAL COMPREHENSIVE PRODUCTION-READINESS CHECKLIST, GAP ANALYSIS, IMPLEMENTATION AND END-TO-END VERIFICATION
+
+### ROLE
+
+Act as a Principal Software Architect, Senior PHP/MySQLi Developer, Database Architect, Retail Business Systems Analyst, Financial Systems Engineer, POS Specialist, Cybersecurity Engineer, QA Automation Engineer and Production Deployment Engineer.
+
+You are working on my existing **FinMart Supermarket Management System**.
+
+Your responsibility is to conduct the final, most comprehensive production-readiness assessment of the entire application, identify every missing, incomplete, disconnected, incorrectly implemented or overlooked feature, and implement the necessary corrections directly in the existing project.
+
+This is not another planning exercise, design exercise or documentation-only task.
+
+**Your job is to make the actual application operational, complete, secure, reliable and ready for real supermarket business operations.**
+
+### EXISTING TECHNICAL ENVIRONMENT
+
+Preserve the existing project architecture and technologies.
+
+The current development environment is:
+
+- Operating System: Windows.
+- Local server: XAMPP.
+- Web server: Apache.
+- Backend: Existing PHP architecture.
+- Database: MySQL/MariaDB.
+- Database access: MySQLi.
+- Future production database: PostgreSQL.
+- Frontend: Preserve the existing implementation.
+- Business application: FinMart Supermarket Management System.
+
+Continue supporting XAMPP and MySQLi while maintaining the PostgreSQL migration-ready architecture established in the previous implementation.
+
+Do not unnecessarily rebuild the project, remove working functionality, introduce incompatible technologies or replace working implementations without a strong technical reason.
+
+---
+
+# PART 1: FINAL WHOLE-APPLICATION GAP ANALYSIS
+
+Before making additional changes, inspect the entire existing application again.
+
+Do not assume that previous development work is complete simply because an earlier checklist was marked as finished.
+
+Perform a fresh, independent technical and functional audit.
+
+Inspect:
+
+- Every page.
+- Every sidebar link.
+- Every submenu.
+- Every dashboard component.
+- Every button.
+- Every dropdown.
+- Every modal.
+- Every form.
+- Every table.
+- Every search field.
+- Every filter.
+- Every API endpoint.
+- Every PHP controller.
+- Every service.
+- Every database repository.
+- Every database table.
+- Every foreign-key relationship.
+- Every scheduled or background operation.
+- Every external integration.
+- Every business process.
+
+### 1.1 Discover overlooked functionality
+
+Identify features that a professional supermarket management application requires but that may not have been included in previous development prompts.
+
+Look for:
+
+- Features that are completely missing.
+- Features that exist only in the frontend.
+- Features that use demo data instead of actual database records.
+- Features that work only under ideal conditions.
+- Features that fail when records are missing.
+- Features that fail when users perform simultaneous operations.
+- Features that do not update related modules.
+- Features that bypass business rules.
+- Features that allow unauthorized operations.
+- Features that incorrectly calculate financial values.
+- Features that cannot be recovered after an unexpected interruption.
+- Features that appear functional but do not persist information.
+- Features that have no meaningful error handling.
+- Features that lack appropriate audit history.
+- Features that have no corresponding automated tests.
+
+### 1.2 Create a complete feature traceability matrix
+
+For every existing and newly identified feature, verify the entire implementation chain:
+
+| Layer | Required verification |
+|---|---|
+| User interface | Actual functional interface |
+| Frontend logic | Correct event handling and validation |
+| Backend endpoint | Working server-side implementation |
+| Business service | Correct business rules |
+| Database | Correct persisted records |
+| Relationships | Correct foreign keys and integrity |
+| Permissions | Authorized access only |
+| Audit | Required activity recorded |
+| Error handling | Correct failure handling |
+| Tests | Actual successful and failure tests |
+
+A feature must not be classified as complete merely because its interface exists.
+
+**Every important feature must work from the user interface through the backend and into the actual database.**
+
+---
+
+# PART 2: COMPLETE BUSINESS WORKFLOW AND MODULE VERIFICATION
+
+Inspect the entire supermarket operational lifecycle.
+
+Ensure that the different modules communicate correctly and share consistent business records.
+
+### 2.1 Dashboard
+
+Verify that every dashboard statistic comes from actual database records.
+
+Check:
+
+- Today's sales.
+- Total sales.
+- Total profit.
+- Sales trends.
+- Total products.
+- Total customers.
+- Low-stock products.
+- Out-of-stock products.
+- Pending purchases.
+- Recent transactions.
+- Top-selling products.
+- Recent expenses.
+- Notifications.
+- Business performance indicators.
+
+Check the underlying calculations and date ranges.
+
+Ensure dashboard statistics update correctly after relevant transactions.
+
+Prevent misleading demo numbers from appearing in production mode.
+
+### 2.2 Product Management
+
+Look beyond basic product CRUD.
+
+Verify:
+
+- Product categories.
+- Brands.
+- SKUs.
+- Barcodes.
+- Product variants.
+- Units of measurement.
+- Packaging sizes.
+- Unit conversions where supported.
+- Multiple product prices.
+- Cost prices.
+- Retail prices.
+- Wholesale prices where supported.
+- Minimum selling prices where applicable.
+- Product images.
+- Product descriptions.
+- Tax configuration.
+- Product status.
+- Reorder levels.
+- Expiry tracking.
+- Batch tracking where applicable.
+- Product archiving.
+- Duplicate barcode prevention.
+- Duplicate SKU prevention.
+- Product history.
+
+Ensure a product cannot be deleted when doing so would break historical sales, purchases or inventory records. Use controlled archiving or referentially safe handling.
+
+### 2.3 Inventory Management
+
+Verify all inventory operations.
+
+Look for missing support for:
+
+- Opening stock.
+- Stock receiving.
+- Stock adjustments.
+- Stock transfers where applicable.
+- Stock reservations where applicable.
+- Stock deductions.
+- Sales returns.
+- Purchase returns.
+- Damaged stock.
+- Expired stock.
+- Stock write-offs.
+- Stock reconciliation.
+- Stock valuation.
+- Stock movement history.
+- Inventory counts.
+- Physical stocktaking.
+- Variance reporting.
+- Low-stock alerts.
+- Reorder recommendations.
+
+Where product batches and expiry dates are supported, implement correct batch-level tracking and appropriate FEFO (First Expired, First Out) allocation where required.
+
+Ensure every stock change has a corresponding movement record, source transaction, user and reason.
+
+Do not permit unexplained stock changes.
+
+### 2.4 POS and Sales
+
+Perform another complete POS audit.
+
+Verify:
+
+- Product lookup.
+- Barcode scanning.
+- Cart operations.
+- Quantity validation.
+- Product pricing.
+- Discounts.
+- Taxes.
+- Customer selection.
+- Cash payments.
+- External payments.
+- Partial payments.
+- Split payments.
+- Payment verification.
+- Change calculations.
+- Receipt generation.
+- Receipt reprinting.
+- Sales history.
+- Transaction retrieval.
+- Sale cancellations.
+- Returns.
+- Refunds.
+- Cashier identification.
+- Shift association.
+
+Test the entire process using multiple products and realistic business transactions.
+
+Ensure all financial and inventory changes remain consistent.
+
+### 2.5 Purchases and Receiving
+
+Inspect the complete purchasing lifecycle.
+
+Verify:
+
+- Supplier selection.
+- Purchase order creation.
+- Purchase approval where applicable.
+- Purchase item management.
+- Goods receiving.
+- Partial receiving.
+- Remaining outstanding quantities.
+- Supplier invoice references.
+- Purchase costs.
+- Additional purchase costs where applicable.
+- Purchase payments.
+- Supplier balances.
+- Purchase returns.
+- Purchase history.
+- Stock updates.
+- Purchase audit history.
+
+Prevent duplicate receiving and duplicate stock additions.
+
+Only update inventory after valid goods receiving has been completed.
+
+Do not automatically treat an unreceived purchase order as available inventory.
+
+### 2.6 Suppliers
+
+Verify:
+
+- Supplier registration.
+- Supplier contacts.
+- Supplier status.
+- Supplier transaction history.
+- Outstanding balances.
+- Payments.
+- Returns.
+- Statements.
+- Supplier performance history where supported.
+
+### 2.7 Customers
+
+Verify:
+
+- Customer registration.
+- Customer profiles.
+- Customer contact details.
+- Purchase history.
+- Customer statements.
+- Customer balances.
+- Credit limits where supported.
+- Customer credit sales.
+- Payments.
+- Refunds.
+- Outstanding balances.
+- Customer status.
+
+Where customer credit is available, enforce credit limits and appropriate authorization.
+
+Prevent unauthorized negative balances or unapproved credit sales.
+
+### 2.8 Employees and User Management
+
+Verify:
+
+- Employee records.
+- User accounts.
+- Role assignment.
+- Permissions.
+- Account activation and deactivation.
+- Password changes.
+- Login history.
+- User activity.
+- Cashier attribution.
+- Session handling.
+- Password reset procedures.
+- Administrator management.
+
+Ensure deactivated users cannot continue performing protected actions through existing sessions or direct requests.
+
+### 2.9 Expenses and Financial Operations
+
+Inspect the financial management implementation.
+
+Verify:
+
+- Expense categories.
+- Expense recording.
+- Expense approvals where required.
+- Expense payments.
+- Expense attachments where supported.
+- Income records.
+- Cash collections.
+- Cash movements.
+- Cash deposits.
+- Cash withdrawals.
+- Opening balances.
+- Closing balances.
+- Cashier shifts.
+- Cash reconciliation.
+- Financial summaries.
+
+Ensure that expenses are not incorrectly deducted from sales revenue twice.
+
+Ensure business profit is calculated using the appropriate cost of goods sold, expenses, discounts, refunds and other applicable accounting entries.
+
+### 2.10 Reports
+
+Check whether every report produces correct results from actual transaction records.
+
+Verify:
+
+- Sales reports.
+- Profit reports.
+- Product reports.
+- Category reports.
+- Inventory reports.
+- Stock valuation.
+- Purchase reports.
+- Supplier reports.
+- Customer reports.
+- Payment reports.
+- Expense reports.
+- Cashier reports.
+- Tax reports.
+- Returns and refunds.
+- Audit reports.
+- eFRIS status reports.
+
+Check date filters, pagination, sorting, totals, exports and print layouts.
+
+---
+
+# PART 3: OVERLOOKED RETAIL BUSINESS REQUIREMENTS
+
+Perform a dedicated assessment for additional capabilities that professional supermarket systems commonly require.
+
+Do not blindly introduce unnecessary modules. Determine whether each requirement fits the existing application's intended business scope and operational model.
+
+Where required and missing, implement it.
+
+### 3.1 Pricing and promotion management
+
+Assess and implement appropriate support for:
+
+- Promotional prices.
+- Temporary price changes.
+- Bulk pricing.
+- Wholesale pricing.
+- Quantity-based discounts.
+- Customer-specific pricing where supported.
+- Promotional periods.
+- Discount authorization.
+- Price change history.
+- Price effective dates.
+- Minimum margin controls.
+
+Ensure promotional rules do not override authorized business restrictions or produce incorrect totals.
+
+### 3.2 Expiry and batch management
+
+Where products require expiry tracking, verify:
+
+- Batch identification.
+- Manufacturing dates where relevant.
+- Expiry dates.
+- Batch stock quantities.
+- Expiry alerts.
+- Expired stock restrictions.
+- Near-expiry reporting.
+- Batch-level returns.
+- Batch-level stock adjustments.
+- Appropriate stock issue methods.
+
+Do not silently sell expired or blocked stock.
+
+### 3.3 Stocktaking and reconciliation
+
+Implement proper physical stocktaking where missing.
+
+Support:
+
+- Stock count sessions.
+- Count assignments.
+- Counted quantities.
+- System quantities.
+- Variance calculation.
+- Variance review.
+- Approval where required.
+- Stock adjustment posting.
+- Stock count history.
+
+Prevent an unfinished stock count from modifying live stock quantities.
+
+### 3.4 Cashier shift management
+
+Ensure cashiers can operate controlled shifts.
+
+Verify:
+
+- Shift opening.
+- Opening cash.
+- Cash sales.
+- Other payment collections.
+- Cash movements.
+- Refunds.
+- Cash withdrawals.
+- Shift closing.
+- Expected cash.
+- Actual cash.
+- Cash variance.
+- Supervisor review.
+- Shift history.
+
+Calculate expected cash using actual recorded transactions and movements, not assumptions.
+
+### 3.5 Business configuration
+
+Review all system settings and confirm they are operational.
+
+Assess:
+
+- Business profile.
+- Branch information.
+- Currency.
+- Timezone.
+- Receipt configuration.
+- Tax configuration.
+- Invoice settings.
+- Numbering settings.
+- Discount policies.
+- Inventory preferences.
+- Low-stock thresholds.
+- Payment methods.
+- User permissions.
+- Fiscalization settings.
+- Notification preferences.
+
+Use appropriate configuration scopes and effective dates.
+
+Never let changing a setting silently rewrite historical financial transactions.
+
+### 3.6 Multi-branch readiness
+
+If multi-branch operation is within the application's business scope, inspect whether all relevant records are correctly associated with their branch.
+
+Consider:
+
+- Branch-specific products or pricing.
+- Branch inventory.
+- Branch stock transfers.
+- Branch purchases.
+- Branch cashiers.
+- Branch sales.
+- Branch expenses.
+- Branch reporting.
+- Branch permissions.
+
+Do not introduce multi-tenancy or complicated branch architecture unnecessarily. However, if the application already supports multiple branches, ensure that data cannot leak between them.
+
+### 3.7 Import and export capabilities
+
+Inspect data management workflows.
+
+Where useful and appropriate, implement:
+
+- Product import.
+- Customer import.
+- Supplier import.
+- Inventory import.
+- Supported report exports.
+- Data validation.
+- Duplicate detection.
+- Import previews.
+- Error reports.
+- Failed-row handling.
+- Export permissions.
+
+Never import financial or inventory records without appropriate validation and audit controls.
+
+---
+
+# PART 4: ACCOUNTING AND FINANCIAL CONSISTENCY
+
+Go beyond making POS totals appear correct.
+
+Inspect the relationship between the system's financial records.
+
+Determine whether the current system needs a proper accounting ledger or improved financial transaction records to support accurate reporting.
+
+Where appropriate, implement:
+
+- Chart of accounts.
+- Sales revenue records.
+- Payment clearing accounts.
+- Cash accounts.
+- Bank accounts.
+- Accounts receivable.
+- Accounts payable.
+- Inventory asset records.
+- Cost of goods sold.
+- Sales tax liabilities.
+- Expense accounts.
+- Refund and reversal entries.
+- Financial journal entries.
+
+Ensure financial entries are recorded consistently.
+
+Do not create duplicate financial records when equivalent ledger structures already exist.
+
+Implement reconciliation between:
+
+- Sales and invoice totals.
+- Invoice totals and payment records.
+- Payments and cash collections.
+- Inventory movements and stock balances.
+- Purchases and received inventory.
+- Cost of goods sold and inventory valuation.
+- Expenses and cash movements.
+- Refunds and reversed financial entries.
+
+If a full general ledger is outside the current application scope, implement the appropriate financial controls and accurately document that limitation.
+
+Never describe simple sales totals as a complete accounting system.
+
+---
+
+# PART 5: FINAL POS TRANSACTION INTEGRITY VERIFICATION
+
+This requirement is mandatory and must not be weakened.
+
+Verify that the following operations are correctly handled through database transactions:
+
+- Sale creation.
+- Invoice creation.
+- Invoice items.
+- Payment records.
+- Inventory deductions.
+- Stock movements.
+- Financial ledger entries where applicable.
+- Customer balance changes where applicable.
+- Audit records.
+- eFRIS outbox events.
+
+All mandatory local database operations must commit consistently.
+
+If one mandatory operation fails, roll back the complete sale transaction.
+
+Test:
+
+- Duplicate checkout attempts.
+- Concurrent sales.
+- Insufficient stock.
+- Failed payment recording.
+- Failed invoice creation.
+- Failed invoice items.
+- Failed inventory movements.
+- Failed audit operations.
+- Database disconnection.
+- Uncertain commit responses.
+- Retried transactions.
+
+Verify the actual database state after failures.
+
+Never display a successful checkout before the sale has been properly committed.
+
+Use idempotency keys and database constraints.
+
+Never rely on frontend validation as the final financial authority.
+
+---
+
+# PART 6: PAYMENT AND REFUND EDGE CASES
+
+Perform a dedicated payment audit.
+
+Check whether the application correctly handles:
+
+- Cash received exceeding the total.
+- Insufficient tendered cash.
+- Split payments.
+- Partial payments.
+- Failed external payments.
+- Pending external payments.
+- Duplicate payment callbacks.
+- Reversed transactions.
+- Refunds exceeding the refundable amount.
+- Partial refunds.
+- Multiple refunds against one sale.
+- Payment reference duplication.
+- Incorrect payment allocation.
+- Network interruption.
+- Reconciliation of uncertain transactions.
+
+Implement the missing controls.
+
+Prevent refunding the same invoice item quantity more than once.
+
+Prevent payments and refunds from causing incorrect customer or supplier balances.
+
+Every refund must be associated with its original transaction and authorized according to the configured permissions.
+
+---
+
+# PART 7: INVENTORY CONSISTENCY AND DATA RECOVERY
+
+Ensure stock quantities cannot become inconsistent because of:
+
+- Duplicate purchases.
+- Duplicate goods receiving.
+- Duplicate sales.
+- Concurrent POS checkouts.
+- Incorrect returns.
+- Unauthorized adjustments.
+- Reversed purchases.
+- Failed transactions.
+- Partial transaction failures.
+- Incorrect opening balances.
+
+Introduce reconciliation tools where appropriate to compare stock balances with movement history.
+
+Do not silently repair inconsistencies by overwriting stock quantities.
+
+Generate discrepancy reports and require authorized adjustments.
+
+Maintain traceability for every inventory correction.
+
+---
+
+# PART 8: URA eFRIS FINAL READINESS AUDIT
+
+Perform another complete audit of the eFRIS implementation.
+
+Verify:
+
+- Dedicated adapter architecture.
+- Internal invoice mapping.
+- Official-specification-based mapping.
+- Secure configuration.
+- Protected credentials.
+- Submission queue.
+- Outbox persistence.
+- Status tracking.
+- Error handling.
+- Retry management.
+- Duplicate submission protection.
+- Unknown submission outcome handling.
+- Reconciliation.
+- Structured logging.
+- Administrative monitoring.
+- Mock and live mode separation.
+
+Do not fabricate missing URA technical details.
+
+Do not describe simulated responses as real URA responses.
+
+Ensure internal sale completion remains separate from external fiscalization acceptance.
+
+Verify that a successful internal sale can remain pending fiscalization when the external service is temporarily unavailable.
+
+Any live integration component must be based on verified official URA documentation and valid credentials.
+
+---
+
+# PART 9: SECURITY AND ACCESS CONTROL FINAL AUDIT
+
+Perform an independent security review.
+
+Inspect:
+
+- SQL injection.
+- XSS.
+- CSRF.
+- Session fixation.
+- Broken authentication.
+- Broken authorization.
+- Insecure direct object references.
+- Password storage.
+- Password reset.
+- File upload vulnerabilities.
+- API security.
+- Exposed secrets.
+- Sensitive information leakage.
+- Privilege escalation.
+- Unauthorized financial operations.
+- Unauthorized stock changes.
+- Unauthorized report access.
+- Improper user deactivation.
+- Insecure backup handling.
+
+Verify authorization at the server level for every sensitive action.
+
+Create or improve a permission matrix.
+
+Examples of protected actions include:
+
+- Changing product cost prices.
+- Changing selling prices.
+- Applying exceptional discounts.
+- Selling on credit.
+- Performing stock adjustments.
+- Receiving goods.
+- Approving purchases.
+- Issuing refunds.
+- Voiding invoices.
+- Changing financial settings.
+- Accessing payroll or employee-sensitive information if present.
+- Modifying user permissions.
+- Accessing audit records.
+- Changing eFRIS settings.
+
+Do not assume that hiding an interface control provides security.
+
+---
+
+# PART 10: SYSTEM RELIABILITY AND OPERATIONAL FEATURES
+
+Inspect capabilities that are frequently forgotten during software development but are necessary for real business operation.
+
+### 10.1 Backup and recovery
+
+Implement and verify:
+
+- Scheduled database backups.
+- Manual backup capability for authorized administrators.
+- Uploaded-file backup.
+- Backup retention.
+- Backup integrity checks.
+- Restore procedures.
+- Restoration verification.
+- Backup failure notifications.
+
+Do not mark backup functionality complete merely because a backup file was created.
+
+Perform an actual restoration test using a controlled test database.
+
+Never restore over the live business database without authorization and a verified recovery plan.
+
+### 10.2 Application monitoring
+
+Implement suitable operational visibility.
+
+Track:
+
+- Database connection failures.
+- Critical PHP errors.
+- Failed POS transactions.
+- Payment failures.
+- Integration failures.
+- Background job failures.
+- Queue backlogs.
+- Unexpected application errors.
+- Storage capacity warnings.
+
+Provide useful administrator visibility without exposing confidential technical information to ordinary users.
+
+### 10.3 Background processing
+
+Inspect tasks that should not depend on a cashier keeping a browser open.
+
+Where needed, implement reliable background processing for:
+
+- eFRIS submissions.
+- Notifications.
+- Scheduled reports.
+- Backups.
+- Expiry alerts.
+- Low-stock alerts.
+- Reconciliation tasks.
+
+Use appropriate locking, idempotency and retry controls.
+
+Prevent jobs from executing the same financial or inventory operation multiple times.
+
+### 10.4 Network and application interruption
+
+Test what happens when:
+
+- Apache stops unexpectedly.
+- MySQL stops unexpectedly.
+- A browser closes during checkout.
+- A network request times out.
+- A cashier loses connectivity.
+- An external payment provider becomes unavailable.
+- URA becomes unavailable.
+- A background worker stops.
+- A server restarts during processing.
+
+Ensure recoverable operations can be resumed or reconciled safely.
+
+Do not claim offline sales are supported unless the application implements reliable offline transaction synchronization.
+
+### 10.5 Time, dates and currency
+
+Verify:
+
+- Correct system timezone.
+- Consistent database timestamps.
+- UGX formatting.
+- Decimal precision.
+- Date-range filtering.
+- Date-boundary calculations.
+- Historical report accuracy.
+- Invoice date consistency.
+- Currency configuration.
+
+Use an appropriate configured timezone and consistent date-storage strategy.
+
+Avoid changing the historical timestamp of a completed transaction because of later configuration changes.
+
+---
+
+# PART 11: FRONTEND AND USER EXPERIENCE FINAL AUDIT
+
+Inspect the entire interface.
+
+Every interactive element must have a real, working purpose.
+
+Verify:
+
+- Sidebar navigation.
+- Active menu states.
+- Collapsible sections.
+- Mobile navigation.
+- Header search.
+- Global search where supported.
+- Notifications.
+- User profile menu.
+- Forms.
+- Form validation.
+- Modals.
+- Confirmation dialogs.
+- Tables.
+- Sorting.
+- Filtering.
+- Pagination.
+- Dropdown actions.
+- Empty states.
+- Loading indicators.
+- Error messages.
+- Success notifications.
+- Disabled states.
+- Keyboard navigation.
+- Responsive layouts.
+- Print layouts.
+
+Test all controls on desktop, tablet and mobile viewport sizes.
+
+Do not leave:
+
+- Empty pages disguised as completed modules.
+- Buttons without actions.
+- Placeholder forms.
+- Fake charts.
+- Demo tables in production mode.
+- Unconnected dropdowns.
+- Fake success messages.
+- Inaccessible modals.
+- Broken links.
+- Hardcoded statistics.
+
+Preserve the existing FinMart visual identity.
+
+---
+
+# PART 12: ACCESSIBILITY AND USABILITY
+
+Perform a basic professional accessibility audit.
+
+Check:
+
+- Proper form labels.
+- Keyboard navigation.
+- Visible focus indicators.
+- Button identification.
+- Colour contrast.
+- Error message accessibility.
+- Modal focus management.
+- Table readability.
+- Accessible icon labels.
+- Screen-size usability.
+
+Ensure cashiers can perform essential POS tasks efficiently without unnecessary mouse operations.
+
+Do not sacrifice financial validation or security to simplify interactions.
+
+---
+
+# PART 13: TESTING BEYOND THE HAPPY PATH
+
+Perform actual tests for normal operations, invalid operations, concurrent operations and unexpected failures.
+
+### 13.1 Complete user journey tests
+
+Test representative workflows:
+
+**Workflow A: New product to successful sale**
+
+Create a product, receive stock, search for the product, sell it through POS, process payment, create the invoice, print the receipt and verify inventory and reports.
+
+**Workflow B: Purchase to supplier payment**
+
+Register a supplier, create a purchase order, receive goods, update inventory, record the supplier invoice, process payment and verify the supplier balance.
+
+**Workflow C: Sale return and refund**
+
+Complete a sale, retrieve the original transaction, initiate a return, validate refundable quantities, process the refund, update inventory where appropriate and verify the financial records.
+
+**Workflow D: Cashier shift**
+
+Open a shift, process several transactions, record cash movements, process a refund, close the shift and verify expected versus actual cash.
+
+**Workflow E: Customer credit**
+
+Create an eligible customer, make an authorized credit sale, verify the outstanding balance, record a payment and verify the updated statement.
+
+**Workflow F: Inventory reconciliation**
+
+Record opening stock, process purchases and sales, perform physical stocktaking, identify variances, approve adjustments and verify the final stock balance.
+
+**Workflow G: eFRIS workflow**
+
+Complete an internal sale, create an outbox record, process a simulated submission, record the mock result, test failure and retry scenarios, and verify that no simulated result is represented as official URA acceptance.
+
+### 13.2 Negative and failure tests
+
+Test:
+
+- Invalid inputs.
+- Missing records.
+- Unauthorized actions.
+- Duplicate requests.
+- Incorrect financial amounts.
+- Insufficient inventory.
+- Concurrent operations.
+- Database errors.
+- External service failures.
+- Interrupted sessions.
+- Incomplete operations.
+- Invalid state transitions.
+
+Verify the real resulting database state after each test.
+
+### 13.3 Regression tests
+
+After every significant change, retest previously working modules.
+
+Do not introduce a feature improvement that breaks existing functionality.
+
+### 13.4 Automated testing
+
+Where the project architecture supports it, introduce automated tests for:
+
+- Business logic.
+- Database repositories.
+- Transaction services.
+- API endpoints.
+- Permissions.
+- Validation.
+- Financial calculations.
+- POS workflows.
+- Inventory workflows.
+- Integration adapters.
+
+Use repeatable test data and isolated test environments.
+
+Never execute destructive automated tests against real business data.
+
+---
+
+# PART 14: DATA MIGRATION AND BACKWARD COMPATIBILITY
+
+Verify that new changes do not damage existing data.
+
+Requirements:
+
+- Preserve historical sales.
+- Preserve historical invoices.
+- Preserve payment records.
+- Preserve stock movement records.
+- Preserve customer records.
+- Preserve supplier records.
+- Preserve existing user accounts.
+- Preserve relevant settings.
+- Preserve audit history.
+
+Implement safe database migrations.
+
+Where columns, indexes, relationships or tables need changing:
+
+1. Back up relevant data.
+2. Prepare a reversible migration where feasible.
+3. Validate existing records.
+4. Apply schema changes safely.
+5. Verify relationships.
+6. Confirm existing application workflows.
+7. Document the change.
+
+Never reset the database to make tests pass.
+
+Do not silently delete historical records that prevent a clean migration.
+
+---
+
+# PART 15: FINAL IMPLEMENTATION REQUIREMENTS
+
+**Do not return another list of recommendations instead of fixing the application.**
+
+For every newly discovered gap:
+
+1. Identify the affected module.
+2. Establish the root cause.
+3. Determine the appropriate business rule.
+4. Inspect the database implications.
+5. Implement the backend functionality.
+6. Implement or improve the frontend.
+7. Add required database migrations.
+8. Add permissions.
+9. Add validation.
+10. Add error handling.
+11. Add audit logging where necessary.
+12. Add tests.
+13. Execute the tests.
+14. Verify persistence.
+15. Verify that related modules remain correct.
+
+A feature is not complete until it works in the actual application.
+
+Do not implement a feature only as:
+
+- A visual button.
+- A static table.
+- A sample API response.
+- A mocked database operation.
+- A hardcoded dashboard number.
+- A local JavaScript calculation.
+- A frontend-only validation.
+- An undocumented code placeholder.
+
+Do not introduce new modules merely to make the application appear bigger. Prioritize real supermarket business requirements and maintain architectural consistency.
+
+Where an external dependency prevents genuine completion, implement the internal infrastructure, clearly identify the limitation and never simulate a real-world success.
+
+---
+
+# PART 16: STRICT FINAL PRODUCTION-READINESS ACCEPTANCE GATES
+
+The application must pass the following gates before it can be described as production-ready.
+
+| Gate | Required acceptance condition |
+|---|---|
+| Application completeness | All in-scope modules work end to end |
+| Navigation | No broken navigation controls |
+| Database | Actual records persist correctly |
+| POS | Financial transactions are consistent |
+| Inventory | Stock quantities reconcile correctly |
+| Payments | Verification and reconciliation work |
+| Invoices | Invoice records are complete and traceable |
+| Purchases | Receiving and supplier balances are correct |
+| Returns | Refunds and stock restoration are controlled |
+| Accounting | Financial totals reconcile |
+| Reports | Reports match source records |
+| Permissions | Sensitive operations are server-protected |
+| Audit | Critical actions are traceable |
+| Security | No unresolved known critical vulnerabilities |
+| Reliability | Recoverable interruption scenarios are tested |
+| Performance | No unresolved critical performance bottlenecks |
+| Backup | Recovery has been tested |
+| Migrations | Existing business data remains intact |
+| PostgreSQL | Future migration requirements are documented |
+| eFRIS | Genuine integration architecture is prepared |
+| UI/UX | Interactive elements work across supported devices |
+| Documentation | Documentation reflects actual implementation |
+| Testing | Critical end-to-end and failure tests pass |
+| Deployment | Environment configuration and deployment procedures are verified |
+
+## QUALITY THRESHOLDS
+
+Do not use a vague statement such as "100% ready" without supporting evidence.
+
+Use these release conditions:
+
+- Zero unresolved known critical defects.
+- Zero unresolved known high-severity defects affecting financial integrity, security or essential operations.
+- All mandatory POS transaction tests pass.
+- All critical database integrity tests pass.
+- All essential business workflows pass.
+- No unauthorized financial or inventory operations are possible.
+- All required business records reconcile.
+- No critical broken navigation or interactive controls.
+- No data loss in the verified migration and recovery tests.
+- All external dependencies are transparently identified.
+
+Medium- and low-severity issues must also be documented with their impact and resolution plan.
+
+Do not hide outstanding issues to achieve a passing score.
+
+---
+
+# PART 17: FINAL PROJECT DELIVERY REPORT
+
+After implementing and testing everything, provide a detailed technical report.
+
+Include:
+
+1. Complete application audit findings.
+2. Newly discovered overlooked features.
+3. Missing features that were implemented.
+4. Existing defects corrected.
+5. Files created.
+6. Files modified.
+7. Database changes.
+8. New migrations.
+9. POS improvements.
+10. Inventory improvements.
+11. Payment and accounting improvements.
+12. Security improvements.
+13. User permission improvements.
+14. Reliability and recovery improvements.
+15. Reporting improvements.
+16. eFRIS implementation status.
+17. PostgreSQL preparation.
+18. Performance improvements.
+19. Automated tests performed.
+20. End-to-end workflow test results.
+21. Actual unresolved defects.
+22. Outstanding external dependencies.
+23. Production deployment requirements.
+24. Backup and recovery instructions.
+
+For every requirement, assign one of these statuses:
+
+- **IMPLEMENTED & TESTED**
+- **IMPLEMENTED BUT NOT TESTED**
+- **PARTIALLY IMPLEMENTED**
+- **NOT IMPLEMENTED**
+- **BLOCKED BY EXTERNAL DEPENDENCY**
+- **NOT APPLICABLE**
+
+Provide evidence or the actual test result supporting each important completion claim.
+
+---
+
+# FINAL EXECUTION DIRECTIVE
+
+You must operate as the engineer responsible for the actual FinMart application, not as an advisor writing another development plan.
+
+Perform an independent final gap analysis, uncover requirements that were overlooked in previous instructions, implement every applicable missing capability directly in the existing project, connect the features to the backend and database, test real business workflows, correct identified defects and verify the complete application.
+
+Preserve existing working functionality and business data.
+
+Do not fabricate results, use permanent demo data in place of real business operations, introduce unnecessary complexity or claim external services are connected when they are not.
+
+Do not stop after reviewing the code or generating a checklist.
+
+**INSPECT → IDENTIFY → IMPLEMENT → INTEGRATE → TEST → VERIFY → FIX → DOCUMENT.**
+
+The final objective is a complete, dependable, secure, financially consistent, maintainable and commercially deployable supermarket management system that can support genuine supermarket operations.
+
+**FinMart must not merely look production-ready. Its actual business logic, database operations, financial records, inventory management, security, integrations and operational workflows must be production-ready.**
+
+**BUILT WITH PURPOSE. DEVELOPED WITH PRECISION. DESIGNED FOR REAL-WORLD SUPERMARKET OPERATIONS.**
