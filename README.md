@@ -1,12 +1,39 @@
-# FinMart — Supermarket Management System
+ <div align="center">
 
-**Complete Retail Operations. Smarter Business Management. Reliable Transactions.**
+# FinMart Supermarket Management System
+### Smart Retail, POS & Inventory Management Platform
+
+**One powerful platform for smarter supermarket operations, faster checkout, better inventory control, and complete business visibility.**
+
+[**Open Live Application**](https://pauldeveloper73.github.io/finmart-supermarket/) · [Developer Portfolio](https://pauldeveloper73.github.io/Kisakye-Paul-Elite-Portifolio/) · [Email](mailto:kisakyepaul73@gmail.com) · [WhatsApp](https://wa.me/256774185964)
+
+</div>
+
+---
+<p align="center">
+  <img src="assets/images/FinMart Supermarket Management Banner.png" alt="VetProCare Veterinary Management System banner" width="100%" />
+</p>
+
 
 FinMart is a supermarket management application designed to streamline everyday retail operations through a unified business management workspace.
 
 The system brings together point-of-sale operations, inventory control, purchasing, supplier and customer management, employee administration, expense tracking and business reporting.
 
 Built with a focus on operational accuracy, financial consistency, inventory visibility and practical supermarket workflows, FinMart aims to help businesses manage their retail operations more efficiently.
+## Product preview
+
+<p align="center">
+  <a href="https://pauldeveloper73.github.io/finmart-supermarket/">
+    <strong>Visit the FinMart Supermarket live application →</strong>
+  </a>
+</p>
+
+<p align="center">
+  <img src="assets/images/FinMart Supermarket Landing Page.png" alt="FinMart Supermarketmanagement Homepage" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/images/finmart-dashboard.webp" alt="FinMart Supermarket management dashboard" width="100%" />
+</p>
 
 ## Core Capabilities
 
@@ -21,6 +48,9 @@ Built with a focus on operational accuracy, financial consistency, inventory vis
 - **Financial Management:** Payments, expenses and business financial summaries.
 - **Reports:** Sales, purchasing, inventory, expenses and performance reporting.
 - **URA eFRIS Readiness:** Modular fiscal integration architecture designed around verified official URA technical requirements.
+
+
+
 
 ## Technology Stack
 
