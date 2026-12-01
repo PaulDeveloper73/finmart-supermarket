@@ -11,7 +11,7 @@
 
 ---
 <p align="center">
-  <img src="assets/images/FinMart Supermarket Management Banner.png" alt="VetProCare Veterinary Management System banner" width="100%" />
+  <img src="assets/images/FinMart Supermarket Management Banner.png" alt="FinMart Supermarket Management System banner" width="100%" />
 </p>
 
 
