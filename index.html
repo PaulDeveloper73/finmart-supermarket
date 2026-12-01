@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#061a43" />
+  <meta name="description" content="FinMart Supermarket Management System — manage sales, stock, purchases, customers and business performance." />
+  <title>FinMart Supermarket | Management System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { fin: { navy: '#061a43', blue: '#0866ed', green: '#08b66f', yellow: '#ffd631', ink: '#10234f', muted: '#6c7893', line: '#e5ebf4', canvas: '#f4f7fc' } },
+        boxShadow: { soft: '0 4px 18px rgba(20,45,91,.07)', panel: '0 2px 10px rgba(18,45,90,.05)' }
+      }}
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-fin-canvas text-fin-ink antialiased">
+  <div id="app" class="min-h-screen">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-wrap">
+        <a class="brand" href="#dashboard" aria-label="FinMart dashboard">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 8h6l4 23h22l5-17H14M18 19h21M20 37a2.5 2.5 0 1 0 0 .1M36 37a2.5 2.5 0 1 0 0 .1M28 5l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/></svg></span>
+          <span><strong>FinMart</strong><b>Supermarket</b><small>Shop Smart. Live Better.</small></span>
+        </a>
+        <button id="sidebarClose" class="icon-btn mobile-close" aria-label="Close navigation">×</button>
+      </div>
+      <nav id="sidebarNav" class="sidebar-nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-partner">
+        <div class="partner-cart">🛒</div>
+        <strong>FinMart Supermarket</strong>
+        <span>Your Trusted Retail Partner</span>
+      </div>
+      <div class="sidebar-bottom"><span class="secure-dot">✦</span> Secure & Reliable</div>
+    </aside>
+
+    <div id="sidebarScrim" class="sidebar-scrim"></div>
+    <main class="main-shell">
+      <header class="topbar">
+        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Toggle navigation">☰</button>
+        <div class="global-search-wrap">
+          <span class="search-symbol" aria-hidden="true">⌕</span>
+          <input id="globalSearch" type="search" placeholder="Search products, transactions, or anything... (Ctrl + K)" autocomplete="off" />
+          <kbd>Ctrl K</kbd>
+          <div id="globalSearchResults" class="global-search-results hidden"></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="system-status"><i></i> System Online</span>
+          <div class="dropdown-anchor">
+            <button id="notificationButton" class="icon-btn notification-btn" aria-label="Notifications">♧<span id="notificationCount" class="notification-count">3</span></button>
+            <div id="notificationMenu" class="dropdown-menu notification-menu hidden"></div>
+          </div>
+          <div class="dropdown-anchor">
+            <button id="profileButton" class="profile-trigger" aria-expanded="false">
+              <span class="avatar">KP</span><span class="profile-copy"><strong>Kisakye Paul</strong><small>Administrator</small></span><span class="chevron">⌄</span>
+            </button>
+            <div id="profileMenu" class="dropdown-menu profile-menu hidden">
+              <button data-profile-action="account">My account</button><button data-profile-action="settings">System settings</button><button data-profile-action="backup">Export data backup</button><hr /><button class="danger-text" data-profile-action="logout">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page-wrap">
+        <div id="pageContent" aria-live="polite"></div>
+      </section>
+      <footer class="app-footer"><span>♢ &nbsp;Secure & Reliable</span><b>|</b><span>Powered by FinMart Supermarket Management System</span><span class="footer-spacer"></span><span>Version 1.0.0</span><b>|</b><span>Built for a Better Retail Experience</span></footer>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
